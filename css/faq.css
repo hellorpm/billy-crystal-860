@@ -1,0 +1,272 @@
+/**
+ * BC FAQ — structure only.
+ *
+ * Hit targets, focus visibility and the reserved loading height are
+ * load-bearing; colours, type and spacing are placeholders.
+ */
+
+#bc-faq {
+  max-width: var(--bc-max-width);
+  margin: 0 auto;
+  padding: 0 45px;
+}
+
+.bc-faq-belt {
+    position: relative;
+    max-width: 100%;
+    text-align: center;
+    padding-bottom: 10vw;
+}
+
+/* Reserve height before the sheet resolves so the sections below don't jump.
+   Removed by faq.js once the list renders. */
+#bc-faq.is-loading {
+  min-height: 24rem;
+}
+
+.bc-faq__item {
+  padding: 5px 0;
+}
+
+.bc-faq__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.bc-faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  width: 100%;
+  min-height: 44px;
+  padding: 1rem 0;
+
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bc-faq__label {
+  flex: 1;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Plus that becomes a minus, drawn from the button's own state so the markup
+   carries no duplicate "open" flag. */
+.bc-faq__icon {
+  /* Stroke weight of the plus/minus. One value drives both bars. */
+  --bc-faq-icon-weight: 4px;
+
+  position: relative;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+}
+
+.bc-faq__icon::before,
+.bc-faq__icon::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto 0;
+
+  height: var(--bc-faq-icon-weight);
+  margin-top: calc(var(--bc-faq-icon-weight) / -2);
+  background: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.bc-faq__icon::after {
+  transform: rotate(90deg);
+}
+
+.bc-faq__question[aria-expanded='true'] .bc-faq__icon::after {
+  transform: rotate(0deg);
+}
+
+/* [hidden] is display:none, so the panel cannot be transitioned. That is the
+   deliberate trade for correct screen-reader and find-in-page behaviour. */
+.bc-faq__answer[hidden] {
+  display: none;
+}
+
+.bc-faq__answer-inner {
+  padding: 0 0 1.5rem;
+}
+
+.bc-faq__answer-inner p {
+  margin: 0 0 1em;
+}
+
+.bc-faq__answer-inner p:last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-faq__icon::before,
+  .bc-faq__icon::after {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Outer disclosure — the plate, and the panel it reveals
+ * ------------------------------------------------------------------ */
+
+.bc-faq {
+  --bc-faq-bg: url(https://images.squarespace-cdn.com/content/69ced95badea255402fe4b3b/4e9e4fc3-dc8b-49df-9d1c-31be38d3ef0c/bc-faq-bg.png);
+  background-image: var(--bc-faq-bg);
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  background-size: auto;
+  padding: 0 0;
+  display: flex;
+  flex-direction: column;
+  height: 370px;
+  justify-content: center;
+  outline: none;
+}
+
+.bc-faq__toggle {
+  order: 2;
+
+  /* No pointer affordance while the toggle is switched off in faq.js. */
+  cursor: default;
+
+  display: block;
+  width: 100%;
+  padding: 0;
+
+  background: none;
+  border: 0;
+  color: inherit;
+}
+
+button.bc-faq__toggle {
+  cursor: pointer;
+}
+
+.bc-faq__toggle img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: 200px;
+}
+
+.bc-faq__panel {
+  order: 1;
+}
+
+/* The plate is the visible label; this is here so the button is announced. */
+.bc-faq__toggle-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Collapsed to zero rows and expanded to one. Animating grid-template-rows is
+   what makes a slide possible at all — height:auto cannot be transitioned, and
+   a fixed max-height guesses at the content. */
+.bc-faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+  background: #fff;
+}
+
+/* Exactly one child, created by faq.js. Its overflow is what hides the content
+   while the row above it collapses to zero. */
+.bc-faq__panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.bc-faq__panel.is-open {
+  grid-template-rows: 1fr;
+  padding: 6rem 0 0;
+}
+
+.bc-faq__answer-inner a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-faq__panel {
+    transition: none;
+  }
+}
+
+.bc-faq__title {
+  font-size: 4rem;
+  margin: 0 0 1.5rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.bc-faq__panel-inner img {
+  display: block;
+}
+
+/* ------------------------------------------------------------------ *
+ * Open row
+ * ------------------------------------------------------------------ */
+
+/* The whole row goes navy when open — question and answer together — rather
+   than just the button, which is why this keys off the item and not the
+   button itself. */
+/* Every descendant, and !important, both deliberately.
+   The question sits inside an <h3>, and main.css sets
+   `h2, h3, … { color: var(--bc-text) !important }` to win against the
+   Squarespace theme. !important beats any specificity, so neither inheritance
+   from the item nor a * selector could turn that heading white — the question
+   was rendering navy on navy and disappearing. Matching the !important is the
+   only thing that wins here. */
+.bc-faq__item:has(.bc-faq__question[aria-expanded='true']),
+.bc-faq__item:has(.bc-faq__question[aria-expanded='true']) * {
+  color: #fff !important;
+}
+
+.bc-faq__item:has(.bc-faq__question[aria-expanded='true']) {
+  background: var(--bc-navy, #062449);
+}
+
+.bc-faq__item:has(.bc-faq__question[aria-expanded='true']) .bc-faq__question,
+.bc-faq__item:has(.bc-faq__question[aria-expanded='true']) .bc-faq__answer-inner {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Torn-paper graphic closing the bottom of the panel, inserted by faq.js
+   directly after the accordion. */
+.bc-faq-bottom {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+@media (max-width: 1024px) {
+  .bc-faq__title {
+      font-size: 54px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bc-faq__title {
+      font-size: 40px;
+  }
+  .bc-faq__toggle img {
+    height: 140px;
+  }
+}

@@ -1,0 +1,407 @@
+/**
+ * BC Creative — structure only.
+ *
+ * The polaroid frame and signature are baked into the IMG uploaded to
+ * Squarespace, so nothing here draws a border or a shadow around the photo —
+ * that would double up on an asset that already has one.
+ */
+#bc-creative {
+    position: relative;
+    max-width: 100%;
+    width: 1400px;
+    margin: 0 auto;
+}
+
+#bc-creative.is-loading {
+  min-height: 30vw;
+}
+
+/* ---- grid ---- */
+
+.bc-creative__grid {
+  --bc-creative-gap: clamp(1rem, 3vw, 2.5rem);
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--bc-creative-gap);
+
+  max-width: var(--bc-max-width, 1400px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.bc-creative__card {
+  display: block;
+  width: 100%;
+  padding: 0;
+
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* No bio, no modal — so no pointer affordance either. */
+.bc-creative__card.is-static {
+  cursor: default;
+}
+
+.bc-creative__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* On the page only the polaroid shows — name, role and bio all live in the
+   modal. The caption is still rendered because it is the button's accessible
+   name: without it a screen reader announces an unlabelled button. It becomes
+   visible only when a row has no IMG yet, so nobody silently vanishes from the
+   grid while photos are still being uploaded. */
+.bc-creative__caption {
+  display: block;
+  padding-top: 0.5rem;
+  text-align: center;
+}
+
+.bc-creative__caption.is-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.bc-creative__caption-name {
+  display: block;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bc-creative__caption-role {
+  display: block;
+}
+
+/* ---- modal ---- */
+
+.bc-creative__dialog {
+  /* Matches the card artwork's paper. */
+  --bc-card-paper: #ffeeee;
+  --bc-card-edge: var(--bc-navy, #062449);
+
+  width: min(74rem, 92vw);
+
+  /* Cream paper margin outside the navy rule. */
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+
+  background: var(--bc-card-paper);
+  color: var(--bc-card-edge);
+  border: 0;
+
+  border-radius: clamp(8px, 1vw, 16px);
+  box-shadow: 0 18px 40px #000000;
+
+  /* The nav arrows sit outside the card and must not be clipped. */
+  overflow: visible;
+}
+
+
+.bc-creative__dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.bc-creative__close {
+  position: absolute;
+  /* Clears the cream margin and the navy rule so it always lands on paper. */
+  top: clamp(1.75rem, 4.5vw, 3rem);
+  right: clamp(1.75rem, 4.5vw, 3rem);
+  z-index: 1;
+
+  width: 44px;
+  height: 44px;
+
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---- prev / next ---- */
+
+/* In the header beside the role and name, not floating at the card's edges.
+   Positioning them outside meant juggling two breakpoints just to keep 44px
+   of clear space, and on a phone they sat where the thumb cannot reach. In
+   flow they need none of that. */
+.bc-creative__head {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+
+  /* Clears the close button in the corner. */
+  padding-right: 2.75rem;
+}
+
+.bc-creative__titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.bc-creative__nav {
+  flex: 0 0 auto;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  background: none;
+  border: 0;
+  color: var(--bc-card-edge);
+  cursor: pointer;
+  order: 3;
+}
+
+
+
+/* Chevron drawn from two borders, so it scales with the button. */
+.bc-creative__nav::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 0 auto;
+  border-top: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+}
+
+.bc-creative__nav--prev::before { transform: rotate(-135deg); }
+.bc-creative__nav--next::before { transform: rotate(45deg); }
+
+/* Ends of the run. Kept visible rather than hidden so the row does not
+   reflow as you page through. */
+.bc-creative__nav:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* The card is min(74rem, 92vw), so below roughly this width there is not
+   44px of clear space either side and the arrows would sit off-screen.
+   Bring them back inside the card, where the paper colour would vanish. */
+
+.bc-creative__close::before,
+.bc-creative__close::after {
+  content: '';
+  position: absolute;
+  inset: 50% 25% auto;
+
+  height: 3px;
+  background: currentColor;
+}
+
+.bc-creative__close::before { transform: rotate(45deg); }
+.bc-creative__close::after  { transform: rotate(-45deg); }
+
+/* cream margin -> navy rule -> cream panel, nested the way the card is
+   printed. The border does the middle layer, so no extra element is needed. */
+.bc-creative__detail {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(1.5rem,4vw,3rem);
+    padding: clamp(1.25rem,3vw,2.5rem);
+    background: var(--bc-card-paper);
+
+    position: relative;
+}
+
+.bc-creative__detail::before {
+    content: '';
+    position: absolute;
+    inset: -15px;
+    background-image: url('https://images.squarespace-cdn.com/content/69ced95badea255402fe4b3b/d9028a1c-a468-4cdb-b550-a522f9b8a2c3/border-overlay.jpg');
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+    z-index: -1;
+    height: 100%;
+    padding-bottom: 30px;
+}
+
+.bc-creative__detail-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.bc-creative__name {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.05;
+
+  /* !important is required, not decorative: main.css sets
+     `h1, h2, h3 ... { color: var(--bc-text) !important }` to beat the
+     Squarespace theme, and nothing weaker can override it. Was #fff for the
+     old navy modal; the panel is cream now. */
+  color: var(--bc-card-edge, #062449) !important;
+}
+
+.bc-creative__role {
+  text-transform: uppercase;
+  margin: 0;
+  font-size: clamp(1.125rem, 2vw, 2.5rem);
+}
+
+.bc-creative__role[hidden] {
+  display: none;
+}
+
+.bc-creative__bio p {
+  margin: 0 0 1em;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.45;
+
+  /* The comp breaks words across lines — "cre-ation", "animat-ed",
+     "oppo-site". That is hyphenation, not manual copy breaks, and it needs a
+     lang attribute on <html> to pick the right dictionary. Squarespace sets
+     lang="en-US", so this works there. */
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.bc-creative__bio p:last-child {
+  margin-bottom: 0;
+}
+
+.bc-creative__bio a {
+  color: inherit;
+}
+
+.bc-creative__bio-loading {
+  opacity: 0.6;
+}
+
+.bc-creative__bio-wrap {
+    position: relative;
+    height: 570px;
+}
+
+.bc-creative__bio {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 35px;
+
+    /* Hide native scrollbar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.bc-creative__bio::-webkit-scrollbar {
+    display: none;
+}
+
+/* Custom scrollbar track */
+.bc-creative__scrollbar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 15px;
+    height: 100%;
+    background: #f5f37e;
+    cursor: pointer;
+    touch-action: none;
+}
+
+/* Custom scrollbar thumb */
+.bc-creative__scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    left: 3px;
+    width: 9px;
+    min-height: 20px;
+    background: #062449;
+    border-radius: 10px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    will-change: transform;
+}
+
+.bc-creative__scrollbar-thumb.is-dragging {
+    cursor: grabbing;
+}
+
+/* No scrollbar needed when content fits */
+.bc-creative__scrollbar.is-disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 990px) {
+  #bc-creative {
+    padding: 0 25px;
+  }
+
+  /* 22px is too heavy once the card narrows — the measure gets short and the
+     bio turns into a column of stubs. */
+  .bc-creative__bio p {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 740px) {
+  .bc-creative__detail {
+    flex-direction: column;
+  }
+
+  .bc-creative__rock {
+    width: 320px;
+  }
+  #bc-creative {
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Lead card
+ * ------------------------------------------------------------------ */
+
+/* Billy sits alone on the first row.
+   Spans all three columns so nothing can flow up beside him — placing him in
+   the middle column only reserves one cell, and the next card fills the gap.
+   The width then pulls him back to exactly one column so the card keeps its
+   proportions instead of stretching to triple width. */
+.bc-creative__item:first-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 2 * var(--bc-creative-gap)) / 3);
+}
+
+@media (max-width: 900px) {
+  .bc-creative__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* No middle column to sit in, so span the row and hold one column's width. */
+  .bc-creative__item:first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--bc-creative-gap)) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .bc-creative__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* One column: the lead card is already alone on its row. */
+  .bc-creative__item:first-child {
+    grid-column: auto;
+    width: auto;
+  }
+}

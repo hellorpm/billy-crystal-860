@@ -1,0 +1,120 @@
+/**
+ * BC Quotes — structure only.
+ *
+ * Colours, type and spacing are placeholders for the real design. The grid
+ * stacking and the fade are load-bearing.
+ */
+
+#bc-quotes.is-loading {
+  min-height: 8rem;
+}
+
+.bc-quotes {
+  max-width: var(--bc-max-width, 1400px);
+  margin: 0 auto;
+  text-align: center;
+  color: var(--bc-text);
+}
+
+/* Every quote occupies the same grid cell, so they stack without absolute
+   positioning and the block sizes itself to the TALLEST one. That stops the
+   page jumping as quotes of different lengths rotate through. */
+.bc-quotes__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bc-quotes__item {
+  grid-area: 1 / 1;
+
+  opacity: 0;
+  transition: opacity var(--bc-quote-fade, 600ms) ease;
+
+  /* Hidden quotes must not swallow clicks aimed at the visible one. */
+  pointer-events: none;
+}
+
+.bc-quotes__item.is-current {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bc-quotes__quote {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* Straight quotes in the sheet stay straight; curly ones are the client's.
+   Add the marks here instead if they should always appear:
+   .bc-quotes__quote::before { content: '\\201C'; } */
+
+.bc-quotes__publication {
+  display: block;
+  margin-top: 0;
+
+  font-size: 18px;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.bc-quotes__quote a,
+.bc-quotes__publication a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-quotes__item {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Responsive trim
+ * ------------------------------------------------------------------ */
+
+@media (max-width: 1130px) {
+  .bc-quotes__quote { font-size: 18px; }
+  .bc-quotes__publication { font-size: 15px; }
+}
+
+@media (max-width: 910px) {
+  .bc-quotes__quote { font-size: 17px; }
+  .bc-quotes__publication { font-size: 13px; line-height: 1; }
+}
+
+@media (max-width: 820px) {
+  .bc-quotes__quote { font-size: 15px; }
+  .bc-quotes__publication { font-size: 11px; line-height: 1; }
+}
+
+/* Below here the quote switches from fixed px to vw. Note the sizes are not
+   monotonic across these three steps — see the comment at the end of this
+   file before changing them. */
+@media (max-width: 767px) {
+  .bc-quotes__quote { font-size: 2vw; }
+}
+
+@media (max-width: 700px) {
+  .bc-quotes__quote { font-size: 2.5vw; }
+  .bc-quotes__publication { font-size: 13px; }
+  .bc-quotes__list { align-items: center; }
+}
+
+@media (max-width: 496px) {
+  .bc-quotes__quote { font-size: 3vw; }
+  .bc-quotes__publication { font-size: 13px; }
+}
+
+/* Measured effective sizes, in case these need revisiting:
+     820px  15.0px      767px  15.3px      740px  14.8px
+     700px  17.5px  <-- grows as the screen narrows
+     600px  15.0px      520px  13.0px
+     496px  14.9px  <-- grows again
+     375px  11.2px  <-- smallest; quite small for a pull quote
+   A single clamp() would replace all six steps if the steps are not wanted. */
