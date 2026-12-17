@@ -45,7 +45,7 @@
         Calendar: 'A:E',
         'Calendar Extension': 'A:E',
         FAQs: 'A:B',
-        Creative: 'A:D',
+        Creative: 'A:E',
         Quotes: 'A:B'
     },
 

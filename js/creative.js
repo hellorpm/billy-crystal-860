@@ -294,10 +294,22 @@
     `;
   };
 
+  /**
+   * NEW ROW AFTER in the sheet ends the row after that person. The break is
+   * an empty, full-width list item that the CSS uses to wrap the flex row;
+   * it is hidden from screen readers so the list still reads as people only.
+   * None after the last person, where it would only add an empty line.
+   */
+  const cardOrBreakHtml = (person, index) =>
+    cardHtml(person, index) +
+    (person.newRowAfter && index < people.length - 1
+      ? '<li class="bc-creative__break" aria-hidden="true" role="presentation"></li>'
+      : '');
+
   const render = () => {
     root.innerHTML = `
       <ul class="bc-creative__grid">
-        ${people.map(cardHtml).join('')}
+        ${people.map(cardOrBreakHtml).join('')}
       </ul>
 
       <dialog
@@ -969,6 +981,7 @@
             row.img
           ),
           bio: row.bio || '',
+          newRowAfter: BC.bool(row.newRowAfter),
         }));
 
       bios = people.filter(person => person.bio);
