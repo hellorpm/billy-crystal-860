@@ -413,25 +413,10 @@
   .bc-creative__item {
     flex-basis: calc((100% - var(--bc-creative-gap)) / 2);
   }
-
-  /* Two per row, ignoring the sheet's breaks, except that the first person
-     (Billy) keeps a row to himself when the sheet marks him. */
-  .bc-creative__break {
-    display: none;
-  }
-
-  .bc-creative__item:first-child + .bc-creative__break {
-    display: block;
-  }
 }
 
 @media (max-width: 600px) {
   .bc-creative__item {
     flex-basis: 100%;
-  }
-
-  /* One column: every card is already alone on its row. */
-  .bc-creative__item:first-child + .bc-creative__break {
-    display: none;
   }
 }
