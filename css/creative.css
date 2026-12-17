@@ -109,6 +109,13 @@
   overflow: visible;
 }
 
+/* [open] only: display:flex on the base rule would override the browser's
+   display:none and leave the closed dialog showing. */
+.bc-creative__dialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 4rem);
+}
 
 .bc-creative__dialog::backdrop {
   background: rgb(0 0 0 / 60%);
@@ -140,6 +147,7 @@
   display: flex;
   align-items: center;
   gap: clamp(0.5rem, 1.5vw, 1rem);
+  flex: none;
 
   /* Clears the close button in the corner. */
   padding-right: 2.75rem;
@@ -208,11 +216,12 @@
    printed. The border does the middle layer, so no extra element is needed. */
 .bc-creative__detail {
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     gap: clamp(1.5rem,4vw,3rem);
     padding: clamp(1.25rem,3vw,2.5rem);
     background: var(--bc-card-paper);
-
+	flex: 1 1 auto; 
+	min-height: 0;
     position: relative;
 }
 
@@ -232,6 +241,9 @@
 .bc-creative__detail-text {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
 .bc-creative__name {
@@ -286,13 +298,18 @@
 
 .bc-creative__bio-wrap {
     position: relative;
+    display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
 }
 
 .bc-creative__bio {
-    height: 100%;
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 35px;
+	flex: 1 1 auto;
+	min-height: 0;
 
     /* Hide native scrollbar */
     scrollbar-width: none;
@@ -310,7 +327,7 @@
     right: 0;
     width: 15px;
     height: 100%;
-    background: #f5f37e;
+    background: #ffffff;
     cursor: pointer;
     touch-action: none;
 }
@@ -322,7 +339,7 @@
     left: 3px;
     width: 9px;
     min-height: 20px;
-    background: #062449;
+    background: #2a4781;
     border-radius: 10px;
     cursor: grab;
     touch-action: none;
